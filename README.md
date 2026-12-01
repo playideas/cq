@@ -1,77 +1,77 @@
-# CQ
+# cq
 
-ML 연구원을 위한 GPU 워커 관리 CLI 도구.
+Run and track ML experiments on your lab's own GPU machines from one conversation with your AI.
 
-원격 GPU 머신을 릴레이 서버에 등록하고, 실험(Job)을 실행/모니터링하며, MCP 프로토콜을 통해 AI 에이전트와 연동합니다.
+cq connects Claude, Codex, ChatGPT and other MCP clients to the computers your lab already has — workstations under desks, a shared server, a NAS. Your AI checks which GPUs are free, writes training code into an experiment workspace on a worker, starts a run and reads its output. Long runs keep going after the conversation ends, and every run is recorded with who started it, the command, the code version, metrics and output.
 
-## 설치
+- Website and docs: https://cq.pilab.co.kr/docs
+- Remote MCP server: `https://cq-api.pilab.co.kr/mcp` (OAuth)
+- Privacy policy: https://cq.pilab.co.kr/privacy
 
-### macOS / Linux
+## 1. Install the worker on each GPU machine
+
+macOS / Linux:
 
 ```bash
 curl -fsSL https://github.com/playideas/cq/releases/latest/download/install.sh | bash
+cq setup
 ```
 
-### Windows (PowerShell 관리자)
+Windows (PowerShell as administrator):
 
 ```powershell
 irm https://github.com/playideas/cq/releases/latest/download/install.ps1 | iex
+cq setup
 ```
 
-### 특정 버전 설치
+`cq setup` logs in through the browser and installs the machine as a background worker. Binaries and install scripts are published in [Releases](https://github.com/playideas/cq/releases).
+
+## 2. Connect your AI
+
+Nothing needs to be installed on the computer where your AI runs.
 
 ```bash
-curl -fsSL https://github.com/playideas/cq/releases/latest/download/install.sh | bash -s -- --version v1.0.0b
+# Claude Code
+claude mcp add --transport http --scope user cq https://cq-api.pilab.co.kr/mcp
+
+# Codex
+codex mcp add cq --url https://cq-api.pilab.co.kr/mcp
 ```
 
-> 설치 스크립트와 바이너리는 [GitHub Releases](https://github.com/playideas/cq/releases)에서 배포됩니다.
+Claude.ai / Claude Desktop / ChatGPT: add `https://cq-api.pilab.co.kr/mcp` as a custom connector. Your client opens a browser window to sign in on first use.
 
-## 빠른 시작
+## What your AI can do
 
-```bash
-# 워커 등록 + 백그라운드 서비스 시작
-cq worker install <registration_key>
-
-# 상태 확인
-cq worker status
-
-# 제거
-cq worker uninstall
-```
-
-## 명령어
-
-| 명령어 | 설명 |
+| Area | Tools |
 |---|---|
-| `cq --version` | 버전 확인 |
-| `cq auth login` | 브라우저 로그인 |
-| `cq auth logout` | 로그아웃 |
-| `cq auth status` | 인증 상태 확인 |
-| `cq worker install <key>` | 릴레이 등록 + OS 서비스 설치 + 시작 |
-| `cq worker uninstall` | 서비스 제거 + 릴레이 삭제 + 정리 |
-| `cq worker start` | 백그라운드 서비스 시작 |
-| `cq worker stop` | 백그라운드 서비스 종료 |
-| `cq worker status` | 등록/서비스/PID 상태 확인 |
-| `cq worker <key>` | 등록 후 포그라운드 실행 (개발용) |
-| `cq projects list` | 프로젝트 목록 조회 |
-| `cq update` | 최신 버전으로 업데이트 |
-| `cq update --version v1.0.0b` | 특정 버전으로 업데이트 |
-| `cq uninstall` | CQ 완전 제거 |
-| `cq mcp` | MCP 서버 시작 (stdio) |
-| `cq ui` | TUI 채팅 인터페이스 |
+| Labs and workers | `use_lab`, `list_workers`, `search` |
+| Runs | `run`, `run_output`, `run_wait`, `run_stop`, `list_runs`, `get_run`, `start_search`, `stop_search` |
+| Files on workers | `read_file`, `write_file`, `edit_file`, `grep_files`, `ingest_code` |
+| Experiments and results | `create_experiment`, `get_experiment`, `update_experiment`, `find_related_experiments`, `link_experiments`, `record_result` |
+| Data | `find_data`, `data_locations`, `remember_data`, `transfer_prepare`, `transfer_start`, `transfer_status`, `transfer_stop` |
+| Playbooks | `guide` |
 
-## 지원 플랫폼
+Tools that run commands or change files are marked as changing (`destructiveHint`), so your AI app can ask you before using them. Full reference: https://cq.pilab.co.kr/docs/reference/mcp
 
-| OS | 아키텍처 |
+## CLI
+
+| Command | Description |
 |---|---|
-| macOS | amd64, arm64 |
-| Linux | amd64, arm64 |
-| Windows | amd64 |
+| `cq setup` | Log in and install this computer as a worker |
+| `cq worker status` | Worker and service status |
+| `cq labs list` / `cq labs use <name>` | List or switch labs |
+| `cq transfer <worker>:<path> <worker>:<path>` | Copy files directly between two of your workers |
+| `cq update` | Update to the latest version |
+| `cq uninstall` | Remove cq |
 
-## 버전 체계
+Full list: https://cq.pilab.co.kr/docs
 
-`vX.Y.Zb` — `b` 접미사는 베타를 의미합니다. 정식 출시 후 제거됩니다.
+## Support
 
-## 라이선스
+contact@playidealab.com
 
-Proprietary - PlayIdea Lab
+---
+
+## 한국어
+
+cq는 연구실이 이미 가진 GPU 컴퓨터에서 AI와의 대화 하나로 ML 실험을 돌리고 기록합니다. 각 GPU 컴퓨터에 위 설치 명령과 `cq setup`을 실행하고, AI 앱에 원격 MCP 주소 `https://cq-api.pilab.co.kr/mcp`를 추가하면 됩니다. 문서: https://cq.pilab.co.kr/docs

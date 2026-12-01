@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.playideas/cq",
+  "title": "cq",
+  "description": "Run and track ML experiments on your lab's own GPU machines from one conversation.",
+  "websiteUrl": "https://cq.pilab.co.kr",
+  "repository": {
+    "url": "https://github.com/playideas/cq",
+    "source": "github"
+  },
+  "version": "1.15.6",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cq-api.pilab.co.kr/mcp"
+    }
+  ]
+}
