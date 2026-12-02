@@ -1,5 +1,7 @@
 # cq
 
+[![cq MCP connector](https://glama.ai/mcp/connectors/io.github.playideas/cq/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.playideas/cq)
+
 Run and track ML experiments on your lab's own GPU machines from one conversation with your AI.
 
 cq connects Claude, Codex, ChatGPT and other MCP clients to the computers your lab already has — workstations under desks, a shared server, a NAS. Your AI checks which GPUs are free, writes training code into an experiment workspace on a worker, starts a run and reads its output. Long runs keep going after the conversation ends, and every run is recorded with who started it, the command, the code version, metrics and output.
